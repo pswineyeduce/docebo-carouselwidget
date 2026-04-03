@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meet our Graduates</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Poppins, sans-serif;
+    background: #efefef;
+    overflow-x: hidden;
+  }
+
+  /* Carousel wrapper */
+  .carousel-outer {
+    width: 100%;
+    background: #efefef;
+    padding: 40px 24px 20px;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s ease;
+    will-change: transform;
+  }
+
+  .carousel-viewport {
+    overflow: hidden;
+  }
+
+  /* Cards */
+  .card {
+    flex: 0 0 300px;
+    height: 450px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 6px;
+    border-bottom: 4px solid #c8c8c8;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .cardimage {
+    width: calc(100% + 40px);
+    margin-top: -20px;
+    margin-left: -20px;
+    margin-right: -20px;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .cardtoptext {
+    width: 100%;
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.625;
+    overflow: hidden;
+  }
+
+  .cardbottomtext {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 60px;
+    font-size: 16px;
+    line-height: 1.625;
+    align-items: center;
+  }
+
+  .cardicon { width: 50px; flex-shrink: 0; }
+  .cardicon img { width: 100%; border-radius: 50%; }
+
+  .cardicontext {
+    padding-left: 12px;
+    font-size: 14px;
+  }
+
+  .grad-200 { color: rgb(255, 184, 28); font-size: 14px; font-weight: 700; }
+  .grad-50 { color: rgb(133, 194, 189); font-size: 14px; font-weight: 700; }
+
+  /* Play button */
+  .playbtn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -80%);
+    font-size: 64px;
+    color: rgba(255,255,255,0.9);
+    cursor: pointer;
+    z-index: 3;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    line-height: 1;
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  .playbtn:hover { color: #fff; transform: translate(-50%, -80%) scale(1.1); }
+
+  /* Dots */
+  .carousel-dots {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 0 0;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #999;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .dot.active { background: #333; }
+
+  /* Video overlay */
+  .video-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+  }
+  .video-overlay.active { display: flex; }
+
+  .video-container {
+    position: relative;
+    max-width: 700px;
+    width: 92%;
+  }
+
+  .video-container video {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+
+  .close-btn {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 32px;
+    height: 32px;
+    background: #fff;
+    border-radius: 50%;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    line-height: 1;
+  }
+  .close-btn:hover { background: #eee; }
+</style>
+</head>
+<body>
+
+<div class="carousel-outer">
+  <div class="carousel-viewport">
+    <div class="carousel-track" id="carouselTrack">
+
+      <!-- Card 01 -->
+      <div class="card">
+        <div class="cardtoptext">"I'm so thankful I did Teacher Training because it made me more confident to speak in front of people. I have so much more respect for the teachers because what they do is not easy! This was such a great experience that I hope all yoga students do, even if they don't plan to teach."</div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/uVqERKj.png" alt="avatar"></div>
+          <div class="cardicontext">- Nicole H.</div>
+        </div>
+      </div>
+
+      <!-- Card 02 -->
+      <div class="card">
+        <button class="playbtn" onclick="openVideo('video1')">&#9658;</button>
+        <img src="https://i.imgur.com/O1mPpZF.png" alt="Sue" class="cardimage">
+        <div class="cardtoptext"></div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/bcgDL3I.png" alt="Sue icon"></div>
+          <div class="cardicontext">- Sue<br><span class="grad-200">200 HR Graduate</span></div>
+        </div>
+      </div>
+
+      <!-- Card 03 -->
+      <div class="card">
+        <div class="cardtoptext">"CorePower Yoga's 50-Hour Teacher Training was one of the most pivotal experiences of my life! I learned the fundamentals of teaching a Yoga Sculpt class, of course—but this training also taught me the importance of being open to new experiences, leading with curiosity and acceptance, and jumping on all of life's opportunities."</div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/uVqERKj.png" alt="avatar"></div>
+          <div class="cardicontext">- Michelle P.<br><span class="grad-50">50 HR Graduate</span></div>
+        </div>
+      </div>
+
+      <!-- Card 04 -->
+      <div class="card">
+        <button class="playbtn" onclick="openVideo('video2')">&#9658;</button>
+        <img src="https://i.imgur.com/NbXBBQ8.png" alt="Ema" class="cardimage">
+        <div class="cardtoptext"></div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/7mocJLl.png" alt="Ema icon"></div>
+          <div class="cardicontext">- Ema S.<br><span class="grad-200">200 HR Graduate</span></div>
+        </div>
+      </div>
+
+      <!-- Card 05 -->
+      <div class="card">
+        <div class="cardtoptext">"I was constantly impressed by the depth of my instructors' knowledge about asana, anatomy, philosophy, and Sanskrit. We discussed making each pose as accessible as possible, using inclusive language, and prioritizing consent before conducting hands-on assists. My own practice gained much more depth."</div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/uVqERKj.png" alt="avatar"></div>
+          <div class="cardicontext">- Trisha M.<br><span class="grad-200">200 HR Graduate</span></div>
+        </div>
+      </div>
+
+      <!-- Card 06 -->
+      <div class="card">
+        <button class="playbtn" onclick="openVideo('video3')">&#9658;</button>
+        <img src="https://i.imgur.com/zAvxDud.png" alt="Power Love" class="cardimage">
+        <div class="cardtoptext"></div>
+        <div class="cardbottomtext">
+          <div class="cardicon"><img src="https://i.imgur.com/qRO2YjJ.png" alt="Power Love icon"></div>
+          <div class="cardicontext">- Power Love<br><span class="grad-200">Scholarship Recipient</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+<!-- Video Overlays -->
+<div class="video-overlay" id="video1">
+  <div class="video-container">
+    <button class="close-btn" onclick="closeVideo('video1')">&#x2715;</button>
+    <video controls>
+      <source src="https://videos.ctfassets.net/go5rjm58sryl/6FvqCjzpO0fRT7vNb3Sk7d/aaa0208b65ab11c309d73619f0e4778b/Sue_TT.MP4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<div class="video-overlay" id="video2">
+  <div class="video-container">
+    <button class="close-btn" onclick="closeVideo('video2')">&#x2715;</button>
+    <video controls>
+      <source src="https://videos.ctfassets.net/go5rjm58sryl/4PNptybxZqhnhE9GHCjWU7/dd2f6bc1cd84529fe79c9cc243cc6342/Ema_TT.MOV" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<div class="video-overlay" id="video3">
+  <div class="video-container">
+    <button class="close-btn" onclick="closeVideo('video3')">&#x2715;</button>
+    <video controls>
+      <source src="https://videos.ctfassets.net/go5rjm58sryl/6b6aRwCrqTStffQw9J8QjW/6dcc8f865ba62fa283ae24291129b87f/TT_BIPOC_Scholarship_Video_V3.mp4" type="video/mp4">
+    </video>
+  </div>
+</div>
+
+<script>
+  var track = document.getElementById('carouselTrack');
+  var dotsContainer = document.getElementById('carouselDots');
+  var cards = track.querySelectorAll('.card');
+  var cardWidth = 320; // card width + gap
+  var current = 0;
+
+  // Build dots
+  for (var i = 0; i < cards.length; i++) {
+    var dot = document.createElement('button');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('data-index', i);
+    dot.addEventListener('click', function() {
+      goTo(parseInt(this.getAttribute('data-index')));
+    });
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(index) {
+    current = index;
+    track.style.transform = 'translateX(-' + (current * cardWidth) + 'px)';
+    var dots = dotsContainer.querySelectorAll('.dot');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', i === current);
+    }
+  }
+
+  function openVideo(id) {
+    document.getElementById(id).classList.add('active');
+  }
+
+  function closeVideo(id) {
+    var overlay = document.getElementById(id);
+    overlay.classList.remove('active');
+    overlay.querySelector('video').pause();
+  }
+
+  // Close overlay on background click
+  document.querySelectorAll('.video-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        closeVideo(overlay.id);
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
